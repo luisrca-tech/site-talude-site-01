@@ -17,11 +17,24 @@ export default function Header() {
   const caminho = usePathname()
   const ref = useRef<HTMLElement>(null)
   useEffect(() => {
+    let pendente = false
     const atualizar = () => ref.current?.classList.toggle('is-scrolled', window.scrollY > 40)
+    const aoRolar = () => {
+      if (pendente) return
+      pendente = true
+      window.requestAnimationFrame(() => {
+        atualizar()
+        pendente = false
+      })
+    }
     atualizar()
-    window.addEventListener('scroll', atualizar, { passive: true })
-    return () => window.removeEventListener('scroll', atualizar)
-  }, [])
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    window.addEventListener('resize', aoRolar)
+    return () => {
+      window.removeEventListener('scroll', aoRolar)
+      window.removeEventListener('resize', aoRolar)
+    }
+  }, [caminho])
   return (
     <header ref={ref} className="site-header" id="topo-inicio">
       <div className="site-header__inner">
