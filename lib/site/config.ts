@@ -26,6 +26,7 @@ export const site: ConfigSite = {
   paginas: [
     { rota: '/', titulo: 'Início', descricao: 'Site gerado pela esteira de sites da Naranja.' },
     { rota: '/sobre', titulo: 'Sobre o estúdio', descricao: 'Fundado em 2012 por Helena Ruas e Tomás Ivo, o Talude reúne nove pessoas entre arquitetos, paisagistas e uma engenheira de obras.' },
+    { rota: '/projetos', titulo: 'Projetos', descricao: 'Uma seleção de quatro obras entregues entre 2021 e 2024, com memorial, plantas e imagens do canteiro.' },
   ],
   colecoes: [],
   consentimento: {
