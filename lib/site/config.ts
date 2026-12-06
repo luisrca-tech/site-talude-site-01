@@ -20,7 +20,7 @@ export const site: ConfigSite = {
   "descricao": "Estúdio de arquitetura fundado em 2012 por Helena Ruas e Tomás Ivo, com obras projetadas a partir do terreno.",
   "idioma": "pt-BR",
   "logo": null,
-  "og": null,
+  "og": "/og/compartilhamento.jpg",
   "cores": {
     "fundo": "#ffffff",
     "texto": "#111111",
