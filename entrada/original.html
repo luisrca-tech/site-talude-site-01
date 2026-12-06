@@ -1,0 +1,3212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talude Arquitetura — Construir com o terreno</title>
+  <meta name="description" content="Estúdio de arquitetura e paisagem em Belo Horizonte. Casas, escolas e espaços públicos desenhados a partir do terreno.">
+  <meta property="og:title" content="Talude Arquitetura — Construir com o terreno">
+  <meta property="og:description" content="Estúdio de arquitetura e paisagem em Belo Horizonte. Casas, escolas e espaços públicos desenhados a partir do terreno.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNiIgZmlsbD0iIzE2MTUxNCIvPjxwYXRoIGQ9Ik01IDI1IEgyNyBWOCBaIiBmaWxsPSIjQjQ1MzJGIi8+PHBhdGggZD0iTTUgMjUgTDI3IDgiIHN0cm9rZT0iI0VERThERiIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+/* ==========================================================================
+   Talude Arquitetura — style.css
+   v2.3 — entregue pelo estúdio / ajustes de agência
+   ========================================================================== */
+
+/* ---------- Fonts (local, SIL OFL 1.1 — see assets/fonts) ---------- */
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/e3a28eade21a900c.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/6e4f2958c3a7c4a8.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/5dfcd10d24af8c82.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --c-paper: #EDE8DF;
+  --c-paper-2: #E3DCCF;
+  --c-ink: #161514;
+  --c-ink-2: #22201E;
+  --c-clay: #B4532F;
+  --c-moss: #5E6B4E;
+  --c-stone: #CFC6B8;
+  --c-mute: #6E675E;
+  --c-line: rgba(22, 21, 20, 0.14);
+  --c-line-dark: rgba(237, 232, 223, 0.18);
+
+  --f-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max: 90rem;
+  --header-h: 5.5rem;
+  --header-h-scrolled: 4rem;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  margin: 0 0 1.25rem;
+}
+
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--max));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+
+.section--dark .eyebrow {
+  color: var(--c-stone);
+}
+
+.display {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 9.5rem);
+  font-weight: 600;
+  font-stretch: 75%;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.section-title {
+  margin: 0 0 3rem;
+  font-size: clamp(2rem, 4.2vw, 4rem);
+  font-weight: 600;
+  font-stretch: 80%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.accent {
+  color: var(--c-clay);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), background-color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-0.125rem);
+}
+
+.btn--light {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: var(--header-h);
+  padding-inline: var(--gutter);
+  transition: height 0.35s var(--ease-out), background-color 0.35s, box-shadow 0.35s;
+}
+
+.site-header.is-scrolled .site-header__inner {
+  height: var(--header-h-scrolled);
+  background: rgba(237, 232, 223, 0.94);
+  box-shadow: 0 1px 0 var(--c-line);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.logo__mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.site-header.is-scrolled .logo__mark {
+  transform: scale(0.85);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  position: relative;
+  padding-block: 0.25rem;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.header-cta {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--c-ink);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.header-cta:hover {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+/* ---------- Sections / rhythm ---------- */
+.section {
+  position: relative;
+  padding-block: 7.5rem;
+}
+
+.section--light {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.section--paper {
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+}
+
+.section--dark {
+  background: var(--c-ink);
+  color: var(--c-paper);
+  padding-block: 120px;
+}
+
+.section--clay {
+  background: var(--c-clay);
+  color: var(--c-paper);
+}
+
+.section--tall {
+  padding-block: 14rem;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- Home: hero ---------- */
+.hero {
+  padding-block: 3rem 6rem;
+}
+
+.hero__title {
+  grid-column: 1 / span 9;
+}
+
+.hero__aside {
+  grid-column: 10 / span 3;
+  align-self: end;
+  font-size: 1.0625rem;
+  color: var(--c-mute);
+}
+
+.hero__media {
+  grid-column: 4 / -1;
+  margin-top: 4.5rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--c-stone);
+}
+
+.hero__caption {
+  grid-column: 1 / span 3;
+  align-self: end;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--c-mute);
+}
+
+.parallax-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.parallax-frame > img {
+  position: absolute;
+  inset: -15% 0;
+  width: 100%;
+  height: 130%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  padding-block: 1.75rem;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border-bottom: 1px solid var(--c-line-dark);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  font-size: clamp(1.75rem, 4vw, 3.5rem);
+  font-weight: 500;
+  font-stretch: 70%;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee__item::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--c-clay);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Cards ---------- */
+.featured {
+  row-gap: 0;
+}
+
+.featured > :nth-child(1) {
+  grid-column: 1 / span 7;
+}
+
+.featured > :nth-child(2) {
+  grid-column: 9 / span 4;
+  margin-top: 9rem;
+}
+
+.featured > :nth-child(3) {
+  grid-column: 4 / span 5;
+  margin-top: 5rem;
+}
+
+.featured__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.featured__head .section-title {
+  margin: 0;
+}
+
+.text-link {
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--c-stone);
+}
+
+.card__media--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.card:hover .card__media img {
+  transform: scale(1.04);
+}
+
+.card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+
+.card__title {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  font-weight: 600;
+  font-stretch: 85%;
+  letter-spacing: -0.01em;
+}
+
+/* card variant used on the projects page (agency component) */
+.Card-item {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.Card-item:hover .card__media img {
+  transform: scale(1.04);
+}
+
+/* ---------- Carousel (static) ---------- */
+.carousel__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.carousel__head .section-title {
+  margin: 0;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow: hidden;
+}
+
+.carousel-slide {
+  flex: 0 0 min(68%, 46rem);
+  margin: 0;
+}
+
+.carousel-slide img {
+  width: 100%;
+  aspect-ratio: 7 / 5;
+  object-fit: cover;
+}
+
+.carousel-slide figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--c-stone);
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.carousel-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.carousel-count {
+  font-size: 0.875rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 4vw;
+  row-gap: 3rem;
+  margin-top: 5rem;
+}
+
+.stat {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.stats .stat:nth-child(3) {
+  position: relative;
+  top: 1px;
+}
+
+.stat__number {
+  display: block;
+  font-size: clamp(2.75rem, 6vw, 6.5rem);
+  font-weight: 500;
+  font-stretch: 70%;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.stat__unit {
+  font-size: 0.4em;
+  color: var(--c-clay);
+}
+
+.stat__label {
+  max-width: 18ch;
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+  color: var(--c-stone);
+}
+
+.stats-intro {
+  max-width: 40rem;
+}
+
+/* ---------- Manifesto (large type) ---------- */
+.manifesto__text {
+  grid-column: 3 / span 9;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2.25rem, 5.4vw, 5.75rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.manifesto__sign {
+  grid-column: 3 / span 6;
+  margin-top: 4rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+
+/* ---------- CTA band ---------- */
+.cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.cta__title {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-weight: 600;
+  font-stretch: 75%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Page intro (inner pages) ---------- */
+.page-intro {
+  padding-block: 4rem 6rem;
+}
+
+.page-intro__title {
+  grid-column: 1 / span 9;
+}
+
+.page-intro__aside {
+  grid-column: 10 / span 3;
+  align-self: end;
+  color: var(--c-mute);
+}
+
+/* ---------- Sobre ---------- */
+.wide-media {
+  aspect-ratio: 21 / 9;
+  background: var(--c-ink-2);
+}
+
+.wide-media__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--c-stone);
+}
+
+.story__label {
+  grid-column: 1 / span 3;
+}
+
+.story__body {
+  grid-column: 5 / span 8;
+  columns: 2;
+  column-gap: 3rem;
+}
+
+.story__body p:first-child::first-letter {
+  float: left;
+  margin: 0.35rem 0.6rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 4.2rem;
+  line-height: 0.8;
+  color: var(--c-clay);
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.team__member:nth-child(even) {
+  margin-top: 5rem;
+}
+
+.team__member img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.team__name {
+  margin: 1rem 0 0.2rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-stretch: 85%;
+}
+
+.team__role {
+  font-size: 0.875rem;
+  color: var(--c-stone);
+}
+
+.method {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.method li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-line);
+  counter-increment: step;
+}
+
+.method li::before {
+  content: counter(step, decimal-leading-zero);
+  display: block;
+  margin-bottom: 2.5rem;
+  font-family: var(--f-serif);
+  font-size: 2.5rem;
+  font-style: italic;
+  color: var(--c-clay);
+}
+
+.method h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-stretch: 85%;
+}
+
+.method p {
+  font-size: 0.9375rem;
+  color: var(--c-mute);
+}
+
+/* ---------- Projetos (collection) ---------- */
+.project-grid {
+  row-gap: 0;
+}
+
+.project-grid > :nth-child(1) {
+  grid-column: 1 / span 7;
+}
+
+.project-grid > :nth-child(2) {
+  grid-column: 9 / span 4;
+  margin-top: 11rem;
+}
+
+.project-grid > :nth-child(3) {
+  grid-column: 2 / span 5;
+  margin-top: 6rem;
+}
+
+.project-grid > :nth-child(4) {
+  grid-column: 8 / span 5;
+  margin-top: 14rem;
+}
+
+.ongoing {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--c-line-dark);
+}
+
+.ongoing li {
+  display: grid;
+  grid-template-columns: 5fr 3fr 3fr 1fr;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.ongoing__name {
+  font-size: clamp(1.25rem, 2.2vw, 2rem);
+  font-weight: 500;
+  font-stretch: 80%;
+}
+
+.ongoing__meta {
+  align-self: center;
+  font-size: 0.875rem;
+  color: var(--c-stone);
+}
+
+/* ---------- Projeto (detail) ---------- */
+.project-meta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 4rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.project-meta dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+
+.project-meta dd {
+  margin: 0.35rem 0 0;
+  font-size: 1.0625rem;
+}
+
+.project-cover {
+  height: min(88vh, 56rem);
+  background: var(--c-ink-2);
+}
+
+.project-text__label {
+  grid-column: 1 / span 3;
+}
+
+.project-text__body {
+  grid-column: 5 / span 7;
+}
+
+.project-text__body .lead {
+  margin-bottom: 2.5rem;
+}
+
+.project-text__body p {
+  max-width: 62ch;
+}
+
+.project-quote {
+  grid-column: 2 / span 10;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.12;
+}
+
+.project-quote cite {
+  display: block;
+  margin-top: 2.5rem;
+  font-family: var(--f-sans);
+  font-size: 0.8125rem;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-mute);
+}
+
+.project-plan__detail {
+  grid-column: 1 / span 5;
+}
+
+.project-plan__drawing {
+  grid-column: 7 / span 6;
+  align-self: end;
+}
+
+.project-plan figure {
+  margin: 0;
+}
+
+.project-plan img {
+  width: 100%;
+  background: var(--c-stone);
+}
+
+.project-plan__detail img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.project-plan figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.875rem;
+  color: var(--c-mute);
+}
+
+.next-project {
+  padding-block: 9rem 10rem;
+}
+
+.next-project__link {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 3rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.next-project__title {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 8.5rem);
+  font-weight: 600;
+  font-stretch: 72%;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  transition: color 0.3s;
+}
+
+.next-project__link:hover .next-project__title {
+  color: var(--c-clay);
+}
+
+.next-project__thumb {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.next-project__hint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
+
+.next-project__hint::before {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ---------- Contato ---------- */
+.contact {
+  align-items: start;
+}
+
+.contact-card {
+  grid-column: 1 / span 5;
+  padding: 2.5rem 2rem;
+  background: var(--c-ink-2);
+}
+
+.contact-card dl {
+  display: grid;
+  gap: 1.75rem;
+  margin: 0 0 2.5rem;
+}
+
+.contact-card dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
+
+.contact-card dd {
+  margin: 0.35rem 0 0;
+  font-size: 1.125rem;
+}
+
+.contact-card a {
+  text-decoration: none;
+}
+
+.contact-form {
+  grid-column: 7 / span 6;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.9rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--c-line-dark);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-paper);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.field select option {
+  color: var(--c-ink);
+}
+
+.field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--c-clay);
+}
+
+.form-status {
+  margin: 0;
+  color: var(--c-stone);
+}
+
+.map {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--c-stone);
+}
+
+.map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--c-mute);
+}
+
+.faq {
+  grid-column: 5 / span 8;
+}
+
+.faq details {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-stretch: 85%;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--c-clay);
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  max-width: 60ch;
+  margin: 1rem 0 0;
+  color: var(--c-mute);
+}
+
+.faq__label {
+  grid-column: 1 / span 3;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding-block: 5rem 2rem;
+  border-top: 1px solid var(--c-line-dark);
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.3fr;
+  gap: 2rem;
+}
+
+.site-footer__word {
+  margin: 0;
+  font-size: clamp(4rem, 12vw, 11rem);
+  font-weight: 700;
+  font-stretch: 62%;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--c-clay);
+}
+
+.site-footer__tagline {
+  max-width: 28ch;
+  margin-top: 1.5rem;
+  color: var(--c-stone);
+}
+
+.site-footer__heading {
+  margin: 0 0 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-stone);
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-footer address {
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 64px;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line-dark);
+  font-size: 0.8125rem;
+  color: var(--c-stone);
+}
+
+/* ---------- Motion: reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Page transitions
+   T1 crossfade  — main menu links
+   T2 fade-black — end of scroll on a project page (and its "próximo projeto" link)
+   T3 wipe       — card links on projetos.html
+   Back/forward navigation never gets a transition (see main.js).
+   ========================================================================== */
+
+/* T1 — crossfade through the page background (#EDE8DF) */
+html.tr-crossfade-out body {
+  animation: tr-crossfade-out 400ms cubic-bezier(0.4, 0, 0.2, 1) 0ms forwards;
+}
+
+html.tr-crossfade-in body {
+  animation: tr-crossfade-in 500ms cubic-bezier(0.4, 0, 0.2, 1) 0ms both;
+}
+
+@keyframes tr-crossfade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tr-crossfade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Shared overlay box for T2 and T3 (::before = leaving page, ::after = entering page) */
+html.tr-black-out body::before,
+html.tr-wipe-out body::before,
+html.tr-black-in body::after,
+html.tr-wipe-in body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* T2 — fade to black, hold, next project fades in from black */
+html.tr-black-out body::before {
+  background: #0B0A09;
+  animation: tr-black-out 600ms cubic-bezier(0.7, 0, 0.84, 0) 0ms forwards;
+}
+
+html.tr-black-in body::after {
+  background: #0B0A09;
+  animation: tr-black-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both;
+}
+
+@keyframes tr-black-out {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tr-black-in {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* T3 — clay panel wipes in from the left, then wipes out to the right */
+html.tr-wipe-out body::before {
+  background: #B4532F;
+  animation: tr-wipe-out 550ms cubic-bezier(0.65, 0, 0.35, 1) 0ms forwards;
+}
+
+html.tr-wipe-in body::after {
+  background: #B4532F;
+  animation: tr-wipe-in 550ms cubic-bezier(0.65, 0, 0.35, 1) 80ms both;
+}
+
+@keyframes tr-wipe-out {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes tr-wipe-in {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+/* ---------- Legacy (v1) ---------- */
+.newsletter-popup {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  z-index: 60;
+  max-width: 22rem;
+  padding: 2rem;
+  background: var(--c-paper);
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.2);
+}
+
+.newsletter-popup__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+}
+
+#old-slider .slide {
+  float: left;
+  width: 33.333%;
+  padding: 0 0.5rem;
+}
+
+.btn-legacy {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border: 2px solid var(--c-clay);
+  color: var(--c-clay);
+  text-transform: uppercase;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero__title,
+  .page-intro__title {
+    grid-column: 1 / -1;
+  }
+
+  .hero__aside,
+  .page-intro__aside {
+    grid-column: 1 / span 8;
+    margin-top: 2rem;
+  }
+
+  .hero__media {
+    grid-column: 1 / -1;
+  }
+
+  .hero__caption {
+    grid-column: 1 / -1;
+    order: 4;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .method {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 4.5rem;
+    --header-h-scrolled: 3.5rem;
+  }
+
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .logo {
+    font-size: 1.125rem;
+  }
+
+  .logo__mark {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .main-nav ul {
+    gap: 0.85rem;
+  }
+
+  .main-nav a {
+    font-size: 0.8125rem;
+  }
+
+  .header-cta {
+    display: none;
+  }
+
+  .section,
+  .section--dark {
+    padding-block: 4.5rem;
+  }
+
+  .section--tall {
+    padding-block: 7rem;
+  }
+
+  .grid-12 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid-12 > * {
+    grid-column: 1 / -1;
+  }
+
+  .hero__aside,
+  .page-intro__aside {
+    grid-column: 1 / -1;
+  }
+
+  .hero__media {
+    margin-top: 2.5rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  .featured > :nth-child(n),
+  .project-grid > :nth-child(n) {
+    grid-column: 1 / -1;
+    margin-top: 3.5rem;
+  }
+
+  .featured > :nth-child(1),
+  .project-grid > :nth-child(1) {
+    margin-top: 0;
+  }
+
+  .featured__head,
+  .carousel__head {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .carousel-slide {
+    flex-basis: 85%;
+  }
+
+  .story__body {
+    columns: 1;
+  }
+
+  .team__member:nth-child(even) {
+    margin-top: 2.5rem;
+  }
+
+  .method {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ongoing li {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.25rem;
+  }
+
+  .ongoing__name {
+    grid-column: 1 / -1;
+  }
+
+  .project-meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-cover {
+    height: 60vh;
+  }
+
+  .next-project__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .contact-card {
+    margin-bottom: 3rem;
+  }
+
+  .map {
+    aspect-ratio: 4 / 3;
+  }
+
+  .map-caption,
+  .wide-media__caption,
+  .site-footer__bottom {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wide-media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+  </style>
+</head>
+<body>
+<div class="page" data-page="inicio" data-kind="home" data-title="Talude Arquitetura — Construir com o terreno" data-description="Estúdio de arquitetura e paisagem em Belo Horizonte. Casas, escolas e espaços públicos desenhados a partir do terreno." data-og-title="Talude Arquitetura — Construir com o terreno" data-og-description="Estúdio de arquitetura e paisagem em Belo Horizonte. Casas, escolas e espaços públicos desenhados a partir do terreno." data-og-type="website">
+  <header class="site-header" id="topo-inicio">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio" aria-current="page">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section--light">
+      <div class="container grid-12">
+        <div class="hero__title reveal">
+          <span class="eyebrow">Estúdio de arquitetura e paisagem — Belo Horizonte</span>
+          <h1 class="display">Construir com o <span style="color:#B4532F">terreno</span>, não contra ele.</h1>
+        </div>
+        <p class="hero__aside reveal">Projetamos casas, escolas e espaços públicos a partir do que o lugar já oferece: a inclinação, a sombra, a água que escorre, a árvore que já estava lá.</p>
+        <p class="hero__caption">Pavilhão Cerrado, Pirenópolis — 2021</p>
+        <div class="hero__media parallax-frame">
+          <img src="assets/8798273857d513c6.svg" alt="Pavilhão Cerrado visto do campo, no fim da tarde" width="1600" height="1200" data-parallax="0.12">
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" role="region" aria-label="Áreas de atuação">
+      <div class="marquee__track">
+        <span class="marquee__item">Residencial</span>
+        <span class="marquee__item">Educacional</span>
+        <span class="marquee__item">Cultural</span>
+        <span class="marquee__item">Requalificação</span>
+        <span class="marquee__item">Paisagem</span>
+        <span class="marquee__item">Interiores</span>
+        <span class="marquee__item" aria-hidden="true">Residencial</span>
+        <span class="marquee__item" aria-hidden="true">Educacional</span>
+        <span class="marquee__item" aria-hidden="true">Cultural</span>
+        <span class="marquee__item" aria-hidden="true">Requalificação</span>
+        <span class="marquee__item" aria-hidden="true">Paisagem</span>
+        <span class="marquee__item" aria-hidden="true">Interiores</span>
+      </div>
+    </div>
+
+    <section class="section section--light" id="destaques">
+      <div class="container">
+        <div class="featured__head reveal">
+          <div>
+            <span class="eyebrow">Projetos selecionados</span>
+            <h2 class="section-title">Obras recentes</h2>
+          </div>
+          <a class="text-link" href="#projetos">Ver todos os projetos</a>
+        </div>
+        <div class="featured grid-12">
+          <a class="card reveal" href="#projeto-casa-das-encostas">
+            <div class="card__media"><img src="assets/ccc9bf63d30c6a0a.svg" alt="Volumes de concreto da Casa das Encostas apoiados no declive" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Residencial</span><span>2023</span></div>
+            <h3 class="card__title">Casa das Encostas</h3>
+          </a>
+          <a class="Card-item reveal" href="#projeto-escola-da-varzea">
+            <div class="card__media card__media--tall"><img src="assets/235a6896a6c6c3b7.svg" alt="Fachada da Escola da Várzea com brises verticais em terracota" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Educacional</span><span>2022</span></div>
+            <h3 class="card__title">Escola da Várzea</h3>
+          </a>
+          <a class="card reveal" href="#projeto-mercado-porto-seco">
+            <div class="card__media"><img src="assets/261da9175b36d097.svg" alt="Galpão ferroviário com cobertura em shed convertido em mercado" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Requalificação</span><span>2024</span></div>
+            <h3 class="card__title">Mercado do Porto Seco</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="stats-intro reveal">
+          <span class="eyebrow">O estúdio em números</span>
+          <h2 class="section-title">Equipe enxuta, presença no canteiro.</h2>
+        </div>
+        <div class="stats">
+          <div class="stat reveal"><span class="stat__number" data-count="38">38</span><p class="stat__label">obras entregues em Minas Gerais e Goiás</p></div>
+          <div class="stat reveal"><span class="stat__number" data-count="14">14</span><p class="stat__label">anos de estúdio, desde 2012</p></div>
+          <div class="stat reveal"><span class="stat__number"><span data-count="212000">212.000</span><span class="stat__unit"> m²</span></span><p class="stat__label">de área projetada</p></div>
+          <div class="stat reveal"><span class="stat__number" data-count="9">9</span><p class="stat__label">prêmios e menções em concursos públicos</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light section--tall">
+      <div class="container grid-12">
+        <p class="manifesto__text reveal">Antes do primeiro traço, a gente passa uma tarde inteira no terreno. Ver onde a sombra cai às três horas costuma resolver metade do projeto.</p>
+        <p class="manifesto__sign reveal">Helena Ruas, sócia-fundadora</p>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="carousel" id="destaques" data-carousel>
+          <div class="carousel__head reveal">
+            <div>
+              <span class="eyebrow">Canteiro</span>
+              <h2 class="section-title">Em obra agora</h2>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" aria-label="Imagem anterior">←</button>
+              <span class="carousel-count">01 / 03</span>
+              <button class="carousel-btn" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="assets/13081150a76d5b1f.svg" alt="Estrutura de concreto em execução com grua ao fundo" width="1400" height="1000">
+              <figcaption>Residência Vila Paris — estrutura em execução</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/5d9eae5276cd8785.svg" alt="Três pavimentos de estrutura com fôrmas e escoras" width="1400" height="1000">
+              <figcaption>Centro de Saúde do Barreiro — vedações do segundo pavimento</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/cacfd847fc0cc629.svg" alt="Escavação com armaduras das fundações e contêiner de obra" width="1400" height="1000">
+              <figcaption>Casa Serra do Cipó — fundações</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--clay">
+      <div class="container cta">
+        <h2 class="cta__title reveal">Tem um terreno difícil? É o nosso preferido.</h2>
+        <a class="btn btn--light" href="#contato">Conversar com o estúdio →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-inicio">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page inicio -->
+
+<div class="page" data-page="sobre" data-kind="sobre" data-title="Sobre — Talude Arquitetura" hidden>
+  <header class="site-header" id="topo-sobre">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre" aria-current="page">Sobre nós</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Sobre o estúdio</span>
+          <h1 class="display">Um estúdio pequeno, <span class="accent">de obra em obra</span>.</h1>
+        </div>
+        <p class="page-intro__aside reveal">Fundado em 2012 por Helena Ruas e Tomás Ivo, o Talude reúne nove pessoas entre arquitetos, paisagistas e uma engenheira de obras.</p>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="wide-media parallax-frame">
+          <img src="assets/589cb06a5bc4561f.svg" alt="Mesa de maquetes no estúdio, em Santa Tereza" width="1800" height="1000" data-parallax="0.1">
+        </div>
+        <div class="wide-media__caption">
+          <span>O estúdio ocupa um antigo armazém de café em Santa Tereza.</span>
+          <span>Acervo Talude</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container grid-12">
+        <div class="story__label reveal">
+          <span class="eyebrow">História</span>
+        </div>
+        <div class="story__body reveal">
+          <p>O primeiro trabalho do estúdio foi uma casa num barranco em Nova Lima que três escritórios tinham recusado. O cliente queria terraplanar tudo; propusemos o contrário: assentar a casa em patamares e deixar a encosta respirar.</p>
+          <p>A obra saiu mais barata do que o orçamento de movimentação de terra. Desde então, o terreno é o primeiro cliente de cada projeto: estudamos insolação, drenagem e vegetação existente antes de desenhar qualquer planta.</p>
+          <p>Hoje trabalhamos com encomendas privadas e com concursos públicos, sempre em equipes pequenas. Cada projeto tem um sócio responsável do estudo preliminar até a entrega das chaves.</p>
+          <p>Acompanhamos todas as obras. A Lia, nossa engenheira, visita o canteiro toda semana, e as decisões de última hora são tomadas no local, com o mestre de obras.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="equipe">
+      <div class="container">
+        <span class="eyebrow">Equipe</span>
+        <h2 class="section-title" id="equipe" style="margin-bottom:48px">Quem desenha e quem acompanha a obra</h2>
+        <div class="team">
+          <div class="team__member reveal">
+            <img src="assets/343bb7657b6f47d3.svg" width="800" height="1000">
+            <h3 class="team__name">Helena Ruas</h3>
+            <p class="team__role">Sócia-fundadora, arquiteta</p>
+          </div>
+          <div class="team__member reveal">
+            <img src="assets/a3d482851cba0c3d.svg" width="800" height="1000">
+            <h3 class="team__name">Tomás Ivo</h3>
+            <p class="team__role">Sócio, arquiteto e paisagista</p>
+          </div>
+          <div class="team__member reveal">
+            <img src="assets/e086cdb4a357dfc8.svg" width="800" height="1000">
+            <h3 class="team__name">Lia Moraga</h3>
+            <p class="team__role">Engenheira, coordenação de obras</p>
+          </div>
+          <div class="team__member reveal">
+            <img src="assets/f738fb38f18736c0.svg" width="800" height="1000">
+            <h3 class="team__name">Caetano Brum</h3>
+            <p class="team__role">Arquiteto, projetos executivos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container">
+        <span class="eyebrow">Método</span>
+        <h2 class="section-title">Como um projeto anda</h2>
+        <ol class="method">
+          <li class="reveal">
+            <h3>Leitura do terreno</h3>
+            <p>Levantamento topográfico, estudo de sombras e conversa com quem vai usar o espaço. Dura de duas a quatro semanas.</p>
+          </li>
+          <li class="reveal">
+            <h3>Estudo preliminar</h3>
+            <p>Maquetes físicas e duas ou três alternativas de implantação, discutidas em reuniões no próprio terreno.</p>
+          </li>
+          <li class="reveal">
+            <h3>Projeto executivo</h3>
+            <p>Detalhamento completo e compatibilização com estrutura e instalações, com orçamento revisado a cada etapa.</p>
+          </li>
+          <li class="reveal">
+            <h3>Obra e pós-ocupação</h3>
+            <p>Visitas semanais ao canteiro e uma revisão completa um ano depois da entrega, para ajustar o que for preciso.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-sobre">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page sobre -->
+
+<div class="page" data-page="projetos" data-kind="projetos" data-title="Projetos — Talude Arquitetura" data-description="Casas, escolas, mercados e pavilhões projetados pelo Talude Arquitetura entre 2021 e 2024." data-og-title="Projetos — Talude Arquitetura" data-og-description="Casas, escolas, mercados e pavilhões projetados pelo Talude Arquitetura entre 2021 e 2024." data-og-type="website" hidden>
+  <header class="site-header" id="topo-projetos">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos" aria-current="page">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Projetos</span>
+          <h1 class="display">Obras que começam <span class="accent">pelo chão</span>.</h1>
+        </div>
+        <p class="page-intro__aside reveal">Uma seleção de quatro obras entregues entre 2021 e 2024, com memorial, plantas e imagens do canteiro.</p>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container">
+        <div class="project-grid grid-12">
+          <a class="card reveal" href="#projeto-casa-das-encostas">
+            <div class="card__media"><img src="assets/ccc9bf63d30c6a0a.svg" alt="Volumes de concreto da Casa das Encostas apoiados no declive" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Residencial · Nova Lima</span><span>2023</span></div>
+            <h2 class="card__title">Casa das Encostas</h2>
+          </a>
+          <a class="card reveal" href="#projeto-escola-da-varzea">
+            <div class="card__media card__media--tall"><img src="assets/235a6896a6c6c3b7.svg" alt="Fachada da Escola da Várzea com brises verticais em terracota" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Educacional · Sabará</span><span>2022</span></div>
+            <h2 class="card__title">Escola da Várzea</h2>
+          </a>
+          <a class="Card-item reveal" href="#projeto-mercado-porto-seco">
+            <div class="card__media card__media--tall"><img src="assets/261da9175b36d097.svg" alt="Galpão ferroviário com cobertura em shed convertido em mercado" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Requalificação · Contagem</span><span>2024</span></div>
+            <h2 class="card__title">Mercado do Porto Seco</h2>
+          </a>
+          <a class="card reveal" href="#projeto-pavilhao-cerrado">
+            <div class="card__media"><img src="assets/010515eb1197dc06.svg" alt="Pavilhão de madeira com cobertura fina sobre pilares" width="1600" height="1100"></div>
+            <div class="card__meta"><span>Cultural · Pirenópolis</span><span>2021</span></div>
+            <h2 class="card__title">Pavilhão Cerrado</h2>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <span class="eyebrow">Em andamento</span>
+        <h2 class="section-title">Na prancheta e no canteiro</h2>
+        <ul class="ongoing">
+          <li class="reveal"><span class="ongoing__name">Residência Vila Paris</span><span class="ongoing__meta">Belo Horizonte, MG</span><span class="ongoing__meta">Obra — estrutura</span><span class="ongoing__meta">Entrega 2026</span></li>
+          <li class="reveal"><span class="ongoing__name">Centro de Saúde do Barreiro</span><span class="ongoing__meta">Belo Horizonte, MG</span><span class="ongoing__meta">Obra — vedações</span><span class="ongoing__meta">Entrega 2027</span></li>
+          <li class="reveal"><span class="ongoing__name">Casa Serra do Cipó</span><span class="ongoing__meta">Santana do Riacho, MG</span><span class="ongoing__meta">Fundações</span><span class="ongoing__meta">Entrega 2027</span></li>
+          <li class="reveal"><span class="ongoing__name">Biblioteca Comunitária do Taquaril</span><span class="ongoing__meta">Belo Horizonte, MG</span><span class="ongoing__meta">Projeto executivo</span><span class="ongoing__meta">Obra em 2027</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--clay">
+      <div class="container cta">
+        <h2 class="cta__title reveal">Tem um projeto parecido em mente?</h2>
+        <a class="btn btn--light" href="#contato">Falar com o estúdio →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-projetos">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page projetos -->
+
+<div class="page" data-page="projeto-casa-das-encostas" data-kind="projeto" data-title="Casa das Encostas — Talude Arquitetura" data-description="Uma casa em três patamares num terreno com 32% de declividade, sem muros de arrimo altos e sem aterro." data-og-title="Casa das Encostas — Talude Arquitetura" data-og-description="Uma casa em três patamares num terreno com 32% de declividade, sem muros de arrimo altos e sem aterro." data-og-type="website" hidden>
+  <header class="site-header" id="topo-projeto-casa-das-encostas">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos" aria-current="page">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Residencial · 2023</span>
+          <h1 class="display">Casa das Encostas</h1>
+        </div>
+        <p class="page-intro__aside reveal">Uma casa em três patamares num terreno com 32% de declividade, sem muros de arrimo altos e sem aterro.</p>
+        <dl class="project-meta reveal">
+          <div><dt>Local</dt><dd>Nova Lima, MG</dd></div>
+          <div><dt>Ano</dt><dd>2023</dd></div>
+          <div><dt>Área construída</dt><dd>410 m²</dd></div>
+          <div><dt>Situação</dt><dd>Concluída</dd></div>
+          <div><dt>Equipe</dt><dd>Helena Ruas, Caetano Brum</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="project-cover parallax-frame">
+      <img src="assets/ccc9bf63d30c6a0a.svg" alt="Volumes de concreto da Casa das Encostas apoiados no declive, ao entardecer" width="1600" height="1100" data-parallax="0.1">
+    </div>
+
+    <section class="section section--light">
+      <div class="container grid-12">
+        <div class="project-text__label reveal">
+          <span class="eyebrow">Memorial</span>
+        </div>
+        <div class="project-text__body reveal">
+          <p class="lead">O terreno descia 18 metros da rua até o córrego. Em vez de criar um platô, a casa se divide em três volumes que acompanham as curvas de nível.</p>
+          <p>O volume superior, junto à rua, abriga garagem e estúdio. Uma escada externa coberta desce até a sala, que avança 6 metros em balanço sobre o jardim e enquadra a mata do vale.</p>
+          <p>Os quartos ficam no patamar inferior, semienterrados, com ventilação cruzada pelos pátios laterais. O concreto aparente foi moldado com fôrmas de tábua de pinus reaproveitadas da obra vizinha.</p>
+          <p>A água da chuva escorre pelas lajes-jardim e é conduzida até uma bacia de infiltração no ponto mais baixo do lote, que virou o lugar preferido das crianças.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="carousel" data-carousel>
+          <div class="carousel__head reveal">
+            <div>
+              <span class="eyebrow">Galeria</span>
+              <h2 class="section-title">Imagens da obra</h2>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" aria-label="Imagem anterior">←</button>
+              <span class="carousel-count">01 / 03</span>
+              <button class="carousel-btn" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="assets/4226f2fd8324f1e1.svg" alt="Casa durante a obra, com andaimes e grua" width="1400" height="1000">
+              <figcaption>Obra em 2022</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/b7185db6f2681ada.svg" alt="Escada de concreto com luz zenital" width="1200" height="1500">
+              <figcaption>Circulação entre os patamares</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/a2b5865f76fd4ec1.svg" alt="Casa vista do lado da rua" width="1400" height="1000">
+              <figcaption>Fachada sul, pela manhã</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light section--tall">
+      <div class="container grid-12">
+        <blockquote class="project-quote reveal">
+          “A gente pediu uma casa com vista. Recebemos uma casa que muda de vista a cada lance de escada.”
+          <cite>Marta e Rodrigo, moradores</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section--paper project-plan">
+      <div class="container grid-12">
+        <figure class="project-plan__detail reveal">
+          <img src="assets/96b211d7676c5c01.svg" alt="Maquete de estudo da Casa das Encostas sobre a mesa do estúdio" width="1200" height="1500">
+          <figcaption>Maquete de estudo, escala 1:100.</figcaption>
+        </figure>
+        <figure class="project-plan__drawing reveal">
+          <img src="assets/70431205dfa17ebb.svg" alt="Planta do pavimento intermediário da Casa das Encostas" width="1400" height="1000">
+          <figcaption>Planta do pavimento intermediário — sem escala.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--dark next-project">
+      <div class="container">
+        <span class="eyebrow">Próximo projeto</span>
+        <a class="next-project__link" href="#projeto-escola-da-varzea" data-next-project>
+          <h2 class="next-project__title">Escola da Várzea</h2>
+          <img class="next-project__thumb" src="assets/235a6896a6c6c3b7.svg" alt="" width="1600" height="1100">
+        </a>
+        <p class="next-project__hint">Continue rolando para abrir o próximo projeto</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-projeto-casa-das-encostas">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page projeto-casa-das-encostas -->
+
+<div class="page" data-page="projeto-escola-da-varzea" data-kind="projeto" data-title="Escola da Várzea — Talude Arquitetura" data-description="Escola municipal para 480 alunos numa área sujeita a cheias, erguida sobre pilotis e organizada em torno de um pátio coberto." data-og-title="Escola da Várzea — Talude Arquitetura" data-og-description="Escola municipal para 480 alunos numa área sujeita a cheias, erguida sobre pilotis e organizada em torno de um pátio coberto." data-og-type="website" hidden>
+  <header class="site-header" id="topo-projeto-escola-da-varzea">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos" aria-current="page">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Educacional · 2022</span>
+          <h1 class="display">Escola da Várzea</h1>
+        </div>
+        <p class="page-intro__aside reveal">Escola municipal para 480 alunos numa área sujeita a cheias, erguida sobre pilotis e organizada em torno de um pátio coberto.</p>
+        <dl class="project-meta reveal">
+          <div><dt>Local</dt><dd>Sabará, MG</dd></div>
+          <div><dt>Ano</dt><dd>2022</dd></div>
+          <div><dt>Área construída</dt><dd>2.860 m²</dd></div>
+          <div><dt>Situação</dt><dd>Concluída</dd></div>
+          <div><dt>Equipe</dt><dd>Tomás Ivo, Lia Moraga</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="project-cover parallax-frame">
+      <img src="assets/235a6896a6c6c3b7.svg" alt="Fachada da Escola da Várzea com brises verticais em terracota" width="1600" height="1100" data-parallax="0.1">
+    </div>
+
+    <section class="section section--light">
+      <div class="container grid-12">
+        <div class="project-text__label reveal">
+          <span class="eyebrow">Memorial</span>
+        </div>
+        <div class="project-text__body reveal">
+          <p class="lead" style="max-width: 62ch">Metade do terreno alaga uma vez por ano. A escola fica 1,2 metro acima da cota de cheia, e o térreo livre vira pátio coberto nos dias de chuva.</p>
+          <p>As salas de aula se distribuem numa barra de 90 metros orientada leste-oeste. Brises verticais de cerâmica, produzidos por uma olaria da cidade, filtram o sol da tarde sem bloquear a vista do rio.</p>
+          <p>A ventilação cruzada dispensa ar-condicionado nas salas. Os corredores são abertos e funcionam como varandas, com bancos de concreto onde os alunos esperam o transporte.</p>
+          <p>O projeto foi discutido em quatro assembleias com professores e famílias. A horta, pedida pelas mães, ocupa a faixa que alaga, onde nada mais poderia ser construído.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="carousel" data-carousel>
+          <div class="carousel__head reveal">
+            <div>
+              <span class="eyebrow">Galeria</span>
+              <h2 class="section-title">Imagens da obra</h2>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" aria-label="Imagem anterior">←</button>
+              <span class="carousel-count">01 / 03</span>
+              <button class="carousel-btn" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="assets/483332b64af8b8f5.svg" alt="Bloco de salas em obra, com andaimes" width="1400" height="1000">
+              <figcaption>Obra em 2021</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/1b4d3659ee3bc6cc.svg" alt="Corredor aberto com brises cerâmicos" width="1200" height="1500">
+              <figcaption>Corredor-varanda do bloco de salas</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/32465858e37be5f1.svg" alt="Bloco de salas visto do rio" width="1400" height="1000">
+              <figcaption>Fachada norte, vista do rio</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light section--tall">
+      <div class="container grid-12">
+        <blockquote class="project-quote reveal">
+          “Quando o rio sobe, a escola continua funcionando. Antes, a gente perdia duas semanas de aula por ano.”
+          <cite>Diretora da escola</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section--paper project-plan">
+      <div class="container grid-12">
+        <figure class="project-plan__detail reveal">
+          <img src="assets/img/escola-patio.jpg" alt="Pátio coberto da escola no recreio" width="1200" height="1500">
+          <figcaption>Pátio coberto no recreio.</figcaption>
+        </figure>
+        <figure class="project-plan__drawing reveal">
+          <img src="assets/bcc0ae177c8b9a9e.svg" alt="Planta do pavimento das salas de aula da Escola da Várzea" width="1400" height="1000">
+          <figcaption>Planta do bloco de salas — sem escala.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--dark next-project">
+      <div class="container">
+        <span class="eyebrow">Próximo projeto</span>
+        <a class="next-project__link" href="#projeto-mercado-porto-seco" data-next-project>
+          <h2 class="next-project__title">Mercado do Porto Seco</h2>
+          <img class="next-project__thumb" src="assets/261da9175b36d097.svg" alt="" width="1600" height="1100">
+        </a>
+        <p class="next-project__hint">Continue rolando para abrir o próximo projeto</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-projeto-escola-da-varzea">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page projeto-escola-da-varzea -->
+
+<div class="page" data-page="projeto-mercado-porto-seco" data-kind="projeto" data-title="Mercado do Porto Seco — Talude Arquitetura" data-description="Antigo galpão ferroviário de 1958 convertido em mercado de produtores, com 64 bancas e um restaurante popular." data-og-title="Mercado do Porto Seco — Talude Arquitetura" data-og-description="Antigo galpão ferroviário de 1958 convertido em mercado de produtores, com 64 bancas e um restaurante popular." data-og-type="website" hidden>
+  <header class="site-header" id="topo-projeto-mercado-porto-seco">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos" aria-current="page">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Requalificação · 2024</span>
+          <h1 class="display">Mercado do Porto Seco</h1>
+        </div>
+        <p class="page-intro__aside reveal">Antigo galpão ferroviário de 1958 convertido em mercado de produtores, com 64 bancas e um restaurante popular.</p>
+        <dl class="project-meta reveal">
+          <div><dt>Local</dt><dd>Contagem, MG</dd></div>
+          <div><dt>Ano</dt><dd>2024</dd></div>
+          <div><dt>Área construída</dt><dd>5.200 m²</dd></div>
+          <div><dt>Situação</dt><dd>Concluída</dd></div>
+          <div><dt>Equipe</dt><dd>Helena Ruas, Tomás Ivo, Lia Moraga</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="project-cover parallax-frame">
+      <img src="assets/261da9175b36d097.svg" alt="Galpão ferroviário com cobertura em shed convertido em mercado" width="1600" height="1100" data-parallax="0.1">
+    </div>
+
+    <section class="section section--light">
+      <div class="container grid-12">
+        <div class="project-text__label reveal">
+          <span class="eyebrow">Memorial</span>
+        </div>
+        <div class="project-text__body reveal">
+          <p class="lead">O galpão estava abandonado havia vinte anos. Mantivemos a estrutura metálica e a cobertura em shed, que voltou a iluminar o interior com luz do sul.</p>
+          <p>As bancas são módulos de madeira montados sobre o piso original de concreto, sem fundações novas. Podem ser desmontadas e reorganizadas para feiras e eventos.</p>
+          <p>Uma marquise metálica nova, solta do edifício antigo, protege a carga e descarga e cria uma praça coberta voltada para a avenida.</p>
+          <p>O mezanino, acessado por uma escada de concreto iluminada pelo shed, abriga o restaurante popular e uma cozinha-escola mantida pela prefeitura.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="carousel" data-carousel>
+          <div class="carousel__head reveal">
+            <div>
+              <span class="eyebrow">Galeria</span>
+              <h2 class="section-title">Imagens da obra</h2>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" aria-label="Imagem anterior">←</button>
+              <span class="carousel-count">01 / 03</span>
+              <button class="carousel-btn" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="assets/ed97d3d14c1a7d59.svg" alt="Galpão em recuperação, com andaimes" width="1400" height="1000">
+              <figcaption>Recuperação da estrutura, 2023</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/9d59dc69e774ef5d.svg" alt="Bancas de madeira sob a luz do shed" width="1200" height="1500">
+              <figcaption>Bancas sob a luz do shed</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/75e99454456355ea.svg" alt="Galpão visto da avenida" width="1400" height="1000">
+              <figcaption>Praça coberta, vista da avenida</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light section--tall">
+      <div class="container grid-12">
+        <blockquote class="project-quote reveal">
+          “O prédio já tinha a luz certa. O trabalho foi tirar o que estava na frente dela.”
+          <cite>Tomás Ivo, sócio</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section--paper project-plan">
+      <div class="container grid-12">
+        <figure class="project-plan__detail reveal">
+          <img src="assets/04699db3e7b34b20.svg" alt="Maquete de estudo do Mercado do Porto Seco sobre a mesa do estúdio" width="1200" height="1500">
+          <figcaption>Maquete de estudo, escala 1:200.</figcaption>
+        </figure>
+        <figure class="project-plan__drawing reveal">
+          <img src="assets/1468134cd2d12e1a.svg" width="1400" height="1000">
+          <figcaption>Planta do térreo com as bancas — sem escala.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--dark next-project">
+      <div class="container">
+        <span class="eyebrow">Próximo projeto</span>
+        <a class="next-project__link" href="#projeto-pavilhao-cerrado" data-next-project>
+          <h2 class="next-project__title">Pavilhão Cerrado</h2>
+          <img class="next-project__thumb" src="assets/010515eb1197dc06.svg" alt="" width="1600" height="1100">
+        </a>
+        <p class="next-project__hint">Continue rolando para abrir o próximo projeto</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-projeto-mercado-porto-seco">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page projeto-mercado-porto-seco -->
+
+<div class="page" data-page="projeto-pavilhao-cerrado" data-kind="projeto" data-title="Pavilhão Cerrado — Talude Arquitetura" data-og-title="Pavilhão Cerrado — Talude Arquitetura" data-og-description="Pavilhão expositivo em madeira laminada colada, montado em onze semanas num campo de cerrado preservado." data-og-type="website" hidden>
+  <header class="site-header" id="topo-projeto-pavilhao-cerrado">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos" aria-current="page">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Iniciar um projeto</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Cultural · 2021</span>
+          <h1 class="display">Pavilhão Cerrado</h1>
+        </div>
+        <p class="page-intro__aside reveal">Pavilhão expositivo em madeira laminada colada, montado em onze semanas num campo de cerrado preservado.</p>
+        <dl class="project-meta reveal">
+          <div><dt>Local</dt><dd>Pirenópolis, GO</dd></div>
+          <div><dt>Ano</dt><dd>2021</dd></div>
+          <div><dt>Área construída</dt><dd>648 m²</dd></div>
+          <div><dt>Situação</dt><dd>Concluída</dd></div>
+          <div><dt>Equipe</dt><dd>Tomás Ivo, Caetano Brum</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="project-cover parallax-frame">
+      <img src="assets/010515eb1197dc06.svg" alt="Pavilhão de madeira com cobertura fina sobre pilares" width="1600" height="1100" data-parallax="0.1">
+    </div>
+
+    <section class="section section--light">
+      <div class="container grid-12">
+        <div class="project-text__label reveal">
+          <span class="eyebrow">Memorial</span>
+        </div>
+        <div class="project-text__body reveal">
+          <p class="lead">Uma cobertura de 36 por 18 metros apoiada em oito pilares de madeira, quatro de cada lado. O fechamento em vidro ocupa só o centro; o resto é sombra aberta para o cerrado.</p>
+          <p>A estrutura foi pré-fabricada em Goiânia e montada sem guindaste, com peças de no máximo 400 quilos. Nenhuma árvore do terreno foi cortada.</p>
+          <p>O piso de pedra local fica 40 centímetros acima do solo para deixar a água correr por baixo. Nas bordas, bancos contínuos de madeira servem de guarda-corpo.</p>
+          <p>O pavilhão recebe exposições itinerantes de artesanato e, aos fins de semana, apresentações de música. Ao meio-dia, a cobertura faz quase 650 metros quadrados de sombra.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="carousel" data-carousel>
+          <div class="carousel__head reveal">
+            <div>
+              <span class="eyebrow">Galeria</span>
+              <h2 class="section-title">Imagens da obra</h2>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-btn" type="button" aria-label="Imagem anterior">←</button>
+              <span class="carousel-count">01 / 03</span>
+              <button class="carousel-btn" type="button" aria-label="Próxima imagem">→</button>
+            </div>
+          </div>
+          <div class="carousel-track">
+            <figure class="carousel-slide">
+              <img src="assets/8b3eb3eb233f5aaf.svg" alt="Montagem da cobertura de madeira" width="1400" height="1000">
+              <figcaption>Montagem da estrutura, 2021</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/c934aaeaedc064c8.svg" alt="Pilares de madeira com luz rasante" width="1200" height="1500">
+              <figcaption>Pilares e luz da manhã</figcaption>
+            </figure>
+            <figure class="carousel-slide">
+              <img src="assets/193ce09723f33f02.svg" alt="Pavilhão visto do lado da mata" width="1400" height="1000">
+              <figcaption>Vista do lado da mata</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--light section--tall">
+      <div class="container grid-12">
+        <blockquote class="project-quote reveal">
+          “De longe parece que o telhado está flutuando. De perto, é o lugar mais fresco da cidade.”
+          <cite>Curadora do pavilhão</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section section--paper project-plan">
+      <div class="container grid-12">
+        <figure class="project-plan__detail reveal">
+          <img src="assets/54a4192a5efeebd0.svg" alt="Maquete de estudo do Pavilhão Cerrado sobre a mesa do estúdio" width="1200" height="1500">
+          <figcaption>Maquete de estudo, escala 1:100.</figcaption>
+        </figure>
+        <figure class="project-plan__drawing reveal">
+          <img src="assets/b092208ccd4a1c32.svg" alt="Planta baixa do Pavilhão Cerrado" width="1400" height="1000">
+          <figcaption>Planta baixa — sem escala.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--dark next-project">
+      <div class="container">
+        <span class="eyebrow">Próximo projeto</span>
+        <a class="next-project__link" href="#projeto-casa-das-encostas" data-next-project>
+          <h2 class="next-project__title">Casa das Encostas</h2>
+          <img class="next-project__thumb" src="assets/ccc9bf63d30c6a0a.svg" alt="" width="1600" height="1100">
+        </a>
+        <p class="next-project__hint">Continue rolando para abrir o próximo projeto</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-projeto-pavilhao-cerrado">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page projeto-pavilhao-cerrado -->
+
+<div class="page" data-page="contato" data-kind="contato" data-title="Contato — Talude Arquitetura" data-description="Fale com o Talude Arquitetura: e-mail, telefone, endereço do estúdio em Santa Tereza e formulário de contato." data-og-title="Contato — Talude Arquitetura" data-og-description="Fale com o Talude Arquitetura: e-mail, telefone, endereço do estúdio em Santa Tereza e formulário de contato." data-og-type="website" hidden>
+  <header class="site-header site-header--contato" id="topo-contato">
+    <div class="site-header__inner">
+      <a class="logo" href="#inicio" aria-label="Talude Arquitetura — início">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27H29V6Z" fill="#B4532F"/><path d="M3 27L29 6" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="logo__word">Talude</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+      <a class="header-cta" href="#contato">Fale com a gente</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section--light">
+      <div class="container grid-12">
+        <div class="page-intro__title reveal">
+          <span class="eyebrow">Contato</span>
+          <h1 class="display">Vamos conversar sobre o seu <span class="accent">terreno</span>.</h1>
+        </div>
+        <p class="page-intro__aside reveal">Respondemos em até dois dias úteis. Visitas ao estúdio com hora marcada, de segunda a sexta.</p>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container grid-12 contact">
+        <div class="contact-card" style="padding: 40px 32px;">
+          <dl>
+            <div><dt>E-mail</dt><dd><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></dd></div>
+            <div><dt>Telefone</dt><dd><a href="tel:+553135550142">(31) 3555-0142</a></dd></div>
+            <div><dt>Endereço</dt><dd>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</dd></div>
+            <div><dt>Horário</dt><dd>Segunda a sexta, das 9h às 18h</dd></div>
+          </dl>
+          <a class="text-link" href="#rota">Como chegar ↓</a>
+        </div>
+        <form class="contact-form" novalidate>
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="tipo">Tipo de projeto</label>
+            <select id="tipo" name="tipo">
+              <option>Residencial</option>
+              <option>Institucional ou público</option>
+              <option>Comercial</option>
+              <option>Paisagismo</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mensagem">Conte um pouco sobre o terreno</label>
+            <textarea id="mensagem" name="mensagem" rows="5"></textarea>
+          </div>
+          <div>
+            <button class="btn btn--light" type="submit">Enviar mensagem →</button>
+          </div>
+          <p class="form-status" hidden>Obrigado! Respondemos em até dois dias úteis.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--light" id="mapa">
+      <div class="container">
+        <span class="eyebrow">Onde estamos</span>
+        <div class="map reveal">
+          <img src="assets/163136a9f2460bad.svg" alt="Mapa estilizado com a localização do estúdio em Santa Tereza" width="1600" height="900">
+        </div>
+        <div class="map-caption">
+          <span>Rua das Gameleiras, 214 — Santa Tereza, Belo Horizonte</span>
+          <span>Estacionamento conveniado na esquina com a Rua Mármore</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper">
+      <div class="container grid-12">
+        <div class="faq__label">
+          <span class="eyebrow">Perguntas frequentes</span>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Vocês fazem projetos fora de Minas Gerais?</summary>
+            <p>Sim. Já entregamos obras em Goiás, como o Pavilhão Cerrado. Para obras distantes, combinamos um calendário de visitas e contratamos um responsável local.</p>
+          </details>
+          <details>
+            <summary>Quanto custa um projeto?</summary>
+            <p>Depende da área e da complexidade. Depois da primeira visita ao terreno, enviamos uma proposta com escopo, prazo e valor por etapa.</p>
+          </details>
+          <details>
+            <summary>Vocês acompanham a obra?</summary>
+            <p>Sempre. O acompanhamento semanal faz parte de todos os contratos residenciais e institucionais.</p>
+          </details>
+          <details>
+            <summary>Trabalham com reformas?</summary>
+            <p>Sim, principalmente quando a reforma muda a relação da casa com o terreno: novas aberturas, terraços e jardins.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <p class="site-footer__word">Talude</p>
+          <p class="site-footer__tagline">Arquitetura e paisagem desde 2012. Projetos em Minas Gerais e Goiás.</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Páginas</h3>
+          <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Obras</h3>
+          <ul>
+            <li><a href="#projeto-casa-das-encostas">Casa das Encostas</a></li>
+            <li><a href="#projeto-escola-da-varzea">Escola da Várzea</a></li>
+            <li><a href="#projeto-mercado-porto-seco">Mercado do Porto Seco</a></li>
+            <li><a href="#projeto-pavilhao-cerrado">Pavilhão Cerrado</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Estúdio</h3>
+          <address>Rua das Gameleiras, 214<br>Santa Tereza, Belo Horizonte — MG</address>
+          <ul>
+            <li><a href="mailto:contato@taludearquitetura.com.br">contato@taludearquitetura.com.br</a></li>
+            <li><a href="tel:+553135550142">(31) 3555-0142</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>© 2026 Talude Arquitetura Ltda. — CAU PJ 48.215-0</span>
+        <a href="#topo-contato">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div><!-- /page contato -->
+
+<script>
+/* Talude Arquitetura — app (single-file variant)
+ * Hash router plus the behaviour of assets/js/main.js: header state, scroll reveal, parallax,
+ * counters, contact form and page transitions. Every page is a sibling .page container keyed
+ * by its data-page attribute; exactly one is visible. Transition timings live in the inline stylesheet
+ * (section "Page transitions", same as style.css); this script only adds/removes the classes
+ * and swaps pages when the leaving animation ends.
+ *
+ * Scroll after a swap mirrors the multi-file site: a transition or an ordinary link shows the
+ * new page at the top (a fresh page load); back/forward (T4) shows the page with the scroll it
+ * had when it was left (back/forward cache), without any transition; a reload keeps the scroll.
+ */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var body = document.body;
+  var BLACK_HOLD_MS = 150; // T2: time the screen stays fully black before swapping pages
+  var FALLBACK_MS = 1500; // swap anyway if animationend never fires
+  var HEADER_SCROLLED_AT = 40; // px of scroll before the header shrinks
+  var T2_ARM_AFTER_PX = 200; // T2 only arms after the user scrolled past this point
+  var T2_INPUT_WINDOW_MS = 600; // a scroll counts as the user's only this long after wheel/touch/key input
+  var SAVE_SCROLL_DELAY_MS = 150; // debounce for remembering the scroll position in history.state
+  var KINDS = ['crossfade', 'black', 'wipe'];
+  var META = [
+    ['description', 'name', 'description'],
+    ['og:title', 'property', 'ogTitle'],
+    ['og:description', 'property', 'ogDescription'],
+    ['og:type', 'property', 'ogType'],
+  ];
+
+  var pages = Object.create(null); // no prototype: "#constructor" is not a route
+  var started = Object.create(null); // pages whose reveal/counters ran in this document
+  var keys = [];
+  [].slice.call(document.querySelectorAll('.page[data-page]')).forEach(function (el) {
+    var key = el.getAttribute('data-page');
+    pages[key] = el;
+    keys.push(key);
+  });
+  var HOME = keys[0];
+  var current = null;
+  var leaving = false;
+  var navToken = 0;
+  var lastInputAt = -Infinity;
+  var lastY = 0;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function scrollToY(y) {
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+  }
+
+  /* ---------- Header: shrink + solid background after 40px ---------- */
+  function updateHeader() {
+    var scrolled = window.scrollY > HEADER_SCROLLED_AT;
+    [].forEach.call(document.querySelectorAll('.site-header'), function (header) {
+      header.classList.toggle('is-scrolled', scrolled);
+    });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        )
+      : null;
+  function startReveal(page) {
+    [].forEach.call(page.querySelectorAll('.reveal'), function (el) {
+      if (!revealObserver) return el.classList.add('is-visible');
+      el.classList.remove('is-visible');
+      revealObserver.unobserve(el);
+      revealObserver.observe(el);
+    });
+  }
+
+  /* ---------- Light parallax ---------- */
+  function updateParallax() {
+    if (!current) return;
+    var vh = window.innerHeight;
+    [].forEach.call(pages[current].querySelectorAll('[data-parallax]'), function (el) {
+      var speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+      var rect = el.parentElement.getBoundingClientRect();
+      if (rect.bottom < -vh || rect.top > vh * 2) return;
+      var offset = (rect.top + rect.height / 2 - vh / 2) * -speed;
+      el.style.transform = 'translate3d(0,' + offset.toFixed(1) + 'px,0)';
+    });
+  }
+
+  /* ---------- Counters ---------- */
+  var counterRuns = 0;
+  function runCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var duration = 1600;
+    var start = null;
+    var run = (el.__counterRun = ++counterRuns);
+    function frame(ts) {
+      if (el.__counterRun !== run) return;
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('pt-BR');
+      if (p < 1) window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+  var counterObserver =
+    'IntersectionObserver' in window
+      ? new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              runCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.6 }
+        )
+      : null;
+  function startCounters(page) {
+    if (!counterObserver) return;
+    [].forEach.call(page.querySelectorAll('[data-count]'), function (el) {
+      el.__counterRun = 0;
+      el.textContent = '0';
+      counterObserver.unobserve(el);
+      counterObserver.observe(el);
+    });
+  }
+
+  /* ---------- Contact form (no backend) ---------- */
+  [].forEach.call(document.querySelectorAll('.contact-form'), function (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var status = form.querySelector('.form-status');
+      if (status) status.hidden = false;
+      form.reset();
+    });
+  });
+
+  /* ---------- Router ---------- */
+  function isRoute(key) {
+    return typeof key === 'string' && Object.prototype.hasOwnProperty.call(pages, key);
+  }
+
+  function hashId(hash) {
+    try {
+      return decodeURIComponent((hash || '').replace(/^#/, ''));
+    } catch (e) {
+      return null; // malformed escape: not a route, not an anchor
+    }
+  }
+
+  // Element targeted by a hash that is an in-page anchor (not a route), or null.
+  function anchorOf(hash) {
+    var id = hashId(hash);
+    return id && !isRoute(id) ? document.getElementById(id) : null;
+  }
+
+  function routeOfHash(hash) {
+    var id = hashId(hash);
+    if (id === '') return HOME;
+    if (id === null) return null;
+    if (isRoute(id)) return id;
+    var target = anchorOf(hash);
+    var page = target && target.closest('.page[data-page]');
+    return page ? page.getAttribute('data-page') : null;
+  }
+
+  function updateMeta(key) {
+    var page = pages[key];
+    document.title = page.getAttribute('data-title');
+    META.forEach(function (m) {
+      var value = page.dataset[m[2]];
+      var tag = document.head.querySelector('meta[' + m[1] + '="' + m[0] + '"]');
+      if (value == null) {
+        if (tag) tag.remove();
+        return;
+      }
+      if (!tag) {
+        tag = document.createElement('meta');
+        tag.setAttribute(m[1], m[0]);
+        document.head.insertBefore(tag, document.head.querySelector('link, style'));
+      }
+      tag.setAttribute('content', value);
+    });
+  }
+
+  function saveScroll() {
+    if (!current) return;
+    var state = history.state || {};
+    if (state.page === current && state.scrollY === window.scrollY) return;
+    history.replaceState({ page: current, scrollY: window.scrollY }, '');
+  }
+  var saveTimer = null;
+  function saveScrollSoon() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveScroll, SAVE_SCROLL_DELAY_MS);
+  }
+
+  function clearTransitionClasses() {
+    KINDS.forEach(function (kind) {
+      root.classList.remove('tr-' + kind + '-out', 'tr-' + kind + '-in');
+    });
+  }
+
+  // Shows `key`. `fresh` resets the page as a new load would (reveal, counters); `scrollY` is
+  // where it opens; `kind` plays the entering half of a transition.
+  function show(key, fresh, scrollY, kind) {
+    window.clearTimeout(saveTimer);
+    if (current !== key) {
+      if (current) pages[current].hidden = true;
+      pages[key].hidden = false;
+      current = key;
+    }
+    updateMeta(key);
+    if (fresh || !started[key]) {
+      started[key] = true;
+      startReveal(pages[key]);
+      startCounters(pages[key]);
+    }
+    scrollToY(scrollY);
+    lastY = window.scrollY;
+    lastInputAt = -Infinity;
+    leaving = false;
+    updateHeader();
+    updateParallax();
+    if (kind) enter(kind);
+  }
+
+  // Forward navigation to `key` (a link): new history entry, top of the page. A link to the
+  // page already shown replaces the entry, as the browser does for a same-URL navigation.
+  function navigate(key, kind) {
+    saveScroll();
+    var state = { page: key, scrollY: 0 };
+    var sameUrl = location.hash === '#' + key || (location.hash === '' && key === HOME);
+    if (key === current && sameUrl) history.replaceState(state, '');
+    else history.pushState(state, '', '#' + key);
+    show(key, true, 0, kind);
+  }
+
+  // Back/forward (T4) and typed or programmatic hash changes. Never a transition.
+  function onTraverse() {
+    var state = history.state;
+    var key = state && isRoute(state.page) ? state.page : routeOfHash(location.hash);
+    if (!key) return; // an anchor that does not exist (E11): stay on the current page
+    navToken++;
+    clearTransitionClasses();
+    var known = state && state.page === key && typeof state.scrollY === 'number';
+    if (key === current && !known) {
+      leaving = false;
+      return; // in-page anchor: the browser already scrolled to it
+    }
+    if (!state || state.page !== key) history.replaceState({ page: key, scrollY: key === current ? window.scrollY : 0 }, '');
+    var anchor = !known && key !== current ? anchorOf(location.hash) : null;
+    show(key, !known && key !== current, known ? state.scrollY : key === current ? window.scrollY : 0, null);
+    // An anchor of another page: the browser could not scroll to it while that page was hidden.
+    if (anchor) anchor.scrollIntoView();
+  }
+  window.addEventListener('popstate', onTraverse);
+  window.addEventListener('hashchange', function () {
+    var key = routeOfHash(location.hash);
+    if (key && key !== current) onTraverse();
+  });
+
+  /* ---------- Page transitions ---------- */
+  function enter(kind) {
+    var cls = 'tr-' + kind + '-in';
+    var token = navToken;
+    var finish = function () {
+      body.removeEventListener('animationend', onEnd);
+      if (token === navToken) root.classList.remove(cls);
+    };
+    var onEnd = function (event) {
+      if (event.animationName === cls) finish();
+    };
+    body.addEventListener('animationend', onEnd);
+    window.setTimeout(finish, FALLBACK_MS);
+    root.classList.add(cls);
+  }
+
+  // Leaving: play the outgoing animation, then swap pages and play the entering one.
+  function leave(kind, key) {
+    if (leaving) return;
+    leaving = true;
+    saveScroll();
+    // A click during the entering animation must not wait for it to finish.
+    KINDS.forEach(function (k) {
+      root.classList.remove('tr-' + k + '-in');
+    });
+    var token = ++navToken;
+    var swapped = false;
+    var swap = function () {
+      body.removeEventListener('animationend', onEnd);
+      if (swapped || token !== navToken) return;
+      swapped = true;
+      root.classList.remove('tr-' + kind + '-out');
+      navigate(key, kind);
+    };
+    var onEnd = function (event) {
+      if (event.animationName !== 'tr-' + kind + '-out') return;
+      if (kind === 'black') window.setTimeout(swap, BLACK_HOLD_MS);
+      else swap();
+    };
+    body.addEventListener('animationend', onEnd);
+    window.setTimeout(swap, FALLBACK_MS);
+    root.classList.add('tr-' + kind + '-out');
+  }
+
+  // Remember the scroll position before the browser follows an in-page anchor.
+  document.addEventListener('click', saveScroll, true);
+
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest('a[href]');
+    if (!link || (link.target && link.target !== '_self')) return;
+    var href = link.getAttribute('href');
+    if (href.charAt(0) !== '#' || !isRoute(href.slice(1))) return; // anchors, mailto:, tel:
+    var key = href.slice(1);
+    event.preventDefault();
+    var kind = null;
+    if (link.closest('.main-nav')) kind = 'crossfade'; // T1
+    else if (link.hasAttribute('data-next-project')) kind = 'black'; // T2 (click variant)
+    else if (link.closest('.project-grid')) kind = 'wipe'; // T3
+    if (kind) return leave(kind, key);
+    // Every other link opens the page directly, cancelling a transition in progress, as a
+    // multi-file navigation would.
+    navToken++;
+    clearTransitionClasses();
+    navigate(key, null);
+  });
+
+  // T2: reaching the end of a project page leads to the next project. Only downward
+  // scrolling that follows recent user input (wheel, touch, keyboard) counts, so a restored
+  // scroll position, a scrollbar drag or a script scroll never triggers it.
+  function markUserScroll() {
+    lastInputAt = Date.now();
+  }
+  window.addEventListener('wheel', markUserScroll, { passive: true });
+  window.addEventListener('touchmove', markUserScroll, { passive: true });
+  window.addEventListener('keydown', function (event) {
+    if (/^(ArrowDown|PageDown|End| )$/.test(event.key)) markUserScroll();
+  });
+  window.addEventListener(
+    'scroll',
+    function () {
+      saveScrollSoon();
+      var movingDown = window.scrollY > lastY;
+      lastY = window.scrollY;
+      var page = current && pages[current];
+      var nextLink = page && page.getAttribute('data-kind') === 'projeto' && page.querySelector('[data-next-project]');
+      if (!nextLink) return;
+      var byUser = Date.now() - lastInputAt < T2_INPUT_WINDOW_MS;
+      // Momentum (touch fling, smooth wheel) keeps the window open while it keeps scrolling.
+      if (byUser) lastInputAt = Date.now();
+      if (!byUser || !movingDown || leaving || window.scrollY <= T2_ARM_AFTER_PX) return;
+      var atEnd = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+      if (atEnd) leave('black', nextLink.getAttribute('href').slice(1));
+    },
+    { passive: true }
+  );
+
+  /* ---------- Scroll loop ---------- */
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateHeader();
+      updateParallax();
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  window.addEventListener('pagehide', function () {
+    saveScroll();
+    leaving = false;
+    clearTransitionClasses();
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) {
+      leaving = false;
+      lastInputAt = -Infinity;
+      clearTransitionClasses();
+    }
+  });
+
+  /* ---------- First page ---------- */
+  var initial = history.state;
+  var startKey = initial && isRoute(initial.page) ? initial.page : routeOfHash(location.hash) || HOME;
+  var restored = !!initial && initial.page === startKey && typeof initial.scrollY === 'number';
+  var startY = restored ? initial.scrollY : 0;
+  keys.forEach(function (key) {
+    pages[key].hidden = key !== startKey;
+  });
+  history.replaceState({ page: startKey, scrollY: startY }, '');
+  show(startKey, true, startY, null);
+  var startAnchor = !restored ? anchorOf(location.hash) : null;
+  if (startAnchor) startAnchor.scrollIntoView();
+  if (startY) {
+    // A reload restores the saved position once fonts and images have settled the layout.
+    var userMoved = false;
+    var stop = function () {
+      userMoved = true;
+    };
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, stop, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () {
+      if (userMoved || current !== startKey) return;
+      scrollToY(startY);
+      lastY = window.scrollY;
+    });
+  }
+})();
+</script>
+<script>
+/* Carousel — v1.2 (agency handoff)
+ * Pending: wire to the new markup. Arrows and counter are not functional yet.
+ */
+(function () {
+  var root = document.querySelector('[data-carousel]');
+  var track = root.querySelector('.carousel__track');
+  var slides = track.querySelectorAll('.carousel__slide');
+  var index = 0;
+
+  function go(to) {
+    index = (to + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + -index * 100 + '%)';
+    root.querySelector('.carousel__count').textContent =
+      String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  }
+
+  root.querySelector('.carousel__prev').addEventListener('click', function () {
+    go(index - 1);
+  });
+  root.querySelector('.carousel__next').addEventListener('click', function () {
+    go(index + 1);
+  });
+})();
+</script>
+</body>
+</html>
