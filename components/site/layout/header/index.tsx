@@ -8,7 +8,7 @@ import './header.css'
 
 const links = [
   { href: '/', rotulo: 'Início' },
-  { href: '/#sobre', rotulo: 'Sobre' },
+  { href: '/sobre', rotulo: 'Sobre' },
   { href: '/#projetos', rotulo: 'Projetos' },
   { href: '/#contato', rotulo: 'Contato' },
 ]
