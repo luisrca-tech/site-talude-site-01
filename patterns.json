@@ -1,0 +1,76 @@
+{
+  "$comment": "Catálogo de padrões Naranja do site-base (ADR-026). O Mapa do site (padroes[]) referencia estes ids. `sonda` é o spec Playwright em e2e/; `arquivo` é o componente.",
+  "versao": 1,
+  "padroes": [
+    {
+      "id": "lightbox",
+      "componente": "LightboxGroup",
+      "arquivo": "components/naranja/Lightbox.tsx",
+      "ativacao": "Galeria ou carrossel de imagens sem ampliação no HTML (lacuna carrossel_sem_lightbox): envolver o grupo em <LightboxGroup> e marcar cada imagem com data-lightbox.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "drag-rail",
+      "componente": "DragRail",
+      "arquivo": "components/naranja/DragRail.tsx",
+      "ativacao": "Trilho horizontal com overflow (cards, logos, imagens) sem arrasto, trackpad ou teclado (lacuna trilho_sem_arrasto): trocar o contêiner por <DragRail>.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "page-runway",
+      "componente": "PageRunway",
+      "arquivo": "components/naranja/PageRunway.tsx",
+      "ativacao": "Transição do Mapa do site com gatilho fim_da_pagina (progresso no fim da página que abre a próxima): <PageRunway ordem={...} loop?> no fim da página.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "route-transition",
+      "componente": "RouteTransition",
+      "arquivo": "components/naranja/RouteTransition.tsx",
+      "ativacao": "Transição do Mapa do site com efeito View Transition ou fade entre páginas: já ligado em app/template.tsx; o efeito do HTML vem de lib/site/transicao.css e o corte/scroll de lib/site/transicao.json (a esteira escreve os dois a partir do Mapa; não edite).",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "hash-redirect",
+      "componente": "HashRedirect",
+      "arquivo": "components/naranja/HashRedirect.tsx",
+      "ativacao": "Páginas do protótipo endereçadas por hash (#slug) que viraram rotas: preencher lib/site/hashes.json com #slug → rota.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "smooth-scroll",
+      "componente": "SmoothScroll",
+      "arquivo": "components/naranja/SmoothScroll.tsx",
+      "ativacao": "Só se o HTML usa Lenis (ou rolagem suave equivalente): <SmoothScroll /> no layout. Desligado por padrão; nunca liga com prefers-reduced-motion.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "not-found",
+      "componente": "NotFound",
+      "arquivo": "app/not-found.tsx",
+      "ativacao": "Sempre: toda rota desconhecida responde 404 com a página da marca e link para o início.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "focus-visible",
+      "componente": "globals.css",
+      "arquivo": "app/globals.css",
+      "ativacao": "Sempre: foco visível por teclado em links, botões e controles (:focus-visible); o PORT não remove o contorno sem substituto.",
+      "sonda": "padroes.e2e.ts"
+    },
+    {
+      "id": "mobile-menu",
+      "componente": "MobileMenu",
+      "arquivo": "components/naranja/MobileMenu.tsx",
+      "ativacao": "Links de navegação que o HTML esconde no mobile sem um controle que os alcance (lacuna navegacao_mobile_oculta): <MobileMenu links={...} ate={largura em que o HTML esconde a nav} /> no header, com todos os destinos da navegação do desktop.",
+      "sonda": "menu-mobile.e2e.ts"
+    },
+    {
+      "id": "reduced-motion",
+      "componente": "globals.css",
+      "arquivo": "app/globals.css",
+      "ativacao": "Sempre: com prefers-reduced-motion, animações e transições ficam instantâneas, sem rolagem suave, sem momentum e sem navegação automática do PageRunway.",
+      "sonda": "padroes.e2e.ts"
+    }
+  ]
+}

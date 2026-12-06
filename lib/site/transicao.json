@@ -1,0 +1,5 @@
+{
+  "efeito": "view_transition",
+  "duracaoMs": 250,
+  "scrollDepois": "topo"
+}

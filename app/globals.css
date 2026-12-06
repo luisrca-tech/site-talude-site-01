@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+/* Brand tokens: PORT replaces these with the ported design tokens. */
+:root {
+  --nw-fundo: #151311;
+  --nw-texto: #f6f1ea;
+  --nw-destaque: #ff6a13;
+  --nw-foco: #ff6a13;
+}
+
+html {
+  background: var(--nw-fundo);
+  color: var(--nw-texto);
+}
+
+/* Pattern focus-visible: keyboard focus is always visible. Ported CSS may restyle it, never remove it. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--nw-foco);
+  outline-offset: 3px;
+}
+
+.nw-pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--nw-texto);
+  color: var(--nw-fundo);
+}
+.nw-pular:focus {
+  top: 1rem;
+}
+
+.nw-base {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.nw-base h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+}
+.nw-base a {
+  color: var(--nw-destaque);
+  text-decoration: underline;
+}
+
+/* Lightbox */
+.nw-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+}
+.nw-lightbox__fundo {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.88);
+}
+.nw-lightbox__figura {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  justify-items: center;
+}
+.nw-lightbox__figura img {
+  max-width: min(92vw, 1600px);
+  max-height: 84svh;
+  object-fit: contain;
+  user-select: none;
+}
+.nw-lightbox__figura figcaption {
+  color: #fff;
+  font-size: 0.875rem;
+}
+.nw-lightbox button {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.nw-lightbox__fechar {
+  top: 1rem;
+  right: 1rem;
+}
+.nw-lightbox__anterior {
+  left: 1rem;
+  top: 50%;
+}
+.nw-lightbox__proxima {
+  right: 1rem;
+  top: 50%;
+}
+
+/* MobileMenu */
+.nw-menu-mobile__botao {
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.nw-menu-mobile__botao span {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  background: currentColor;
+}
+.nw-menu-mobile {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.nw-menu-mobile[hidden] {
+  display: none;
+}
+.nw-menu-mobile__fundo {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.5);
+}
+.nw-menu-mobile__painel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 22rem);
+  overflow-y: auto;
+  padding: 4.5rem 1.5rem 2rem;
+  background: var(--nw-menu-fundo, var(--nw-fundo));
+  color: var(--nw-menu-texto, var(--nw-texto));
+  font: inherit;
+}
+.nw-menu-mobile__painel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+.nw-menu-mobile__painel a {
+  display: block;
+  padding: 0.75rem 0;
+  color: inherit;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.nw-menu-mobile__fechar {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nw-menu-mobile[data-aberto] .nw-menu-mobile__painel {
+    animation: nw-menu-entrar 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+@keyframes nw-menu-entrar {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+/* DragRail */
+.nw-drag-rail {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.nw-drag-rail::-webkit-scrollbar {
+  display: none;
+}
+.nw-drag-rail[data-arrastando] {
+  cursor: grabbing;
+  user-select: none;
+}
+.nw-drag-rail[data-arrastando] * {
+  pointer-events: none;
+}
+
+/* PageRunway */
+.nw-runway {
+  position: relative;
+  height: 100svh;
+}
+.nw-runway__fixo {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+.nw-runway__link {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}
+.nw-runway__barra {
+  width: min(60vw, 480px);
+  height: 2px;
+  background: rgb(255 255 255 / 0.2);
+}
+.nw-runway__barra span {
+  display: block;
+  height: 100%;
+  background: var(--nw-destaque);
+  transform-origin: left;
+}
+.nw-runway[data-reduzido] {
+  height: auto;
+}
+.nw-runway[data-reduzido] .nw-runway__fixo {
+  position: static;
+  height: auto;
+  padding: 4rem 1rem;
+}
+.nw-runway[data-reduzido] .nw-runway__barra {
+  display: none;
+}
+
+/* Social links */
+.nw-sociais {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+}
+
+/* Forms */
+.nw-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Consent banner (only with NEXT_PUBLIC_CONSENT_MODE=banner) */
+.nw-consentimento {
+  position: fixed;
+  inset: auto 1rem 1rem 1rem;
+  z-index: 900;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+  background: var(--nw-texto);
+  color: var(--nw-fundo);
+  border-radius: 0.75rem;
+}
+.nw-consentimento p {
+  flex: 1 1 20rem;
+}
+.nw-consentimento a {
+  text-decoration: underline;
+}
+.nw-consentimento__acoes {
+  display: flex;
+  gap: 0.75rem;
+}
+.nw-consentimento button {
+  min-width: 7rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--nw-fundo);
+  border-radius: 999px;
+  background: var(--nw-fundo);
+  color: var(--nw-texto);
+  font-weight: 600;
+}
+.nw-link-botao {
+  text-decoration: underline;
+}
+
+/* Pattern reduced-motion: no animation, transition or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

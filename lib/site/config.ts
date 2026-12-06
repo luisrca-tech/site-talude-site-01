@@ -1,0 +1,36 @@
+/**
+ * Site data the pipeline fills (PORT/CONTENT/SITE_SETUP): brand, pages, collections, colors and
+ * consent texts. Routes here feed metadata, Open Graph images and the production sitemap, so every
+ * page and collection item of the Mapa do site must be listed.
+ */
+import type { TextosConsentimento } from '@/components/naranja/Tracking'
+import type { RotasSite } from '@/lib/naranja/seo'
+
+export type ConfigSite = RotasSite & {
+  idioma: string
+  /** Logo path under public/ (PNG or SVG) for icons and OG images; null → monogram. */
+  logo: string | null
+  /** Share image under public/ (1200×630 cut chosen by the pipeline); null → brand colors. */
+  og: string | null
+  cores: { fundo: string; texto: string; destaque: string }
+  consentimento: TextosConsentimento
+}
+
+export const site: ConfigSite = {
+  marca: 'Naranja Site Base',
+  descricao: 'Site gerado pela esteira de sites da Naranja.',
+  idioma: 'pt-BR',
+  logo: null,
+  og: null,
+  cores: { fundo: '#151311', texto: '#f6f1ea', destaque: '#ff6a13' },
+  paginas: [
+    { rota: '/', titulo: 'Início', descricao: 'Site gerado pela esteira de sites da Naranja.' },
+  ],
+  colecoes: [],
+  consentimento: {
+    texto:
+      'Usamos cookies para entender como o site é usado e melhorar nossas campanhas. Você pode aceitar ou recusar os cookies não essenciais quando quiser.',
+    aceitar: 'Aceitar',
+    recusar: 'Recusar',
+  },
+}
