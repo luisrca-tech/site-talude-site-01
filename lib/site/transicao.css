@@ -1,4 +1,4 @@
 /*
  * Page swap effect of the HTML (RouteTransition pattern), written by the esteira from the Mapa do
- * site. Empty here: the browser's default View Transition crossfade.
+ * site (the cascaded root animation the HTML defines). Do not edit: SITE_SETUP rewrites it.
  */
