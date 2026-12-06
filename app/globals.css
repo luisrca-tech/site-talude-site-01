@@ -8,10 +8,37 @@
   --nw-foco: #ff6a13;
 }
 
-html {
-  background: var(--nw-fundo);
-  color: var(--nw-texto);
+@font-face { font-family: Archivo; src: url("/assets/e3a28eade21a900c.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: Newsreader; src: url("/assets/6e4f2958c3a7c4a8.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: Newsreader; src: url("/assets/5dfcd10d24af8c82.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+
+:root {
+  --c-paper: #EDE8DF; --c-paper-2: #E3DCCF; --c-ink: #161514; --c-ink-2: #22201E; --c-clay: #B4532F; --c-moss: #5E6B4E; --c-stone: #CFC6B8; --c-mute: #6E675E;
+  --c-line: rgba(22, 21, 20, 0.14); --c-line-dark: rgba(237, 232, 223, 0.18);
+  --f-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem); --max: 90rem;
+  --header-h: 5.5rem; --header-h-scrolled: 4rem;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+@media (max-width: 720px) {
+  :root { --header-h: 4.5rem; --header-h-scrolled: 3.5rem; }
+}
+
+html {
+  background: var(--c-paper);
+  color: var(--c-ink);
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
 
 /* Pattern focus-visible: keyboard focus is always visible. Ported CSS may restyle it, never remove it. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

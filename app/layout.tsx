@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { HashRedirect } from '@/components/naranja/HashRedirect'
+import Header from '@/components/site/layout/header'
 import { Tracking } from '@/components/naranja/Tracking'
 import { TrackingNoscript } from '@/components/naranja/TrackingNoscript'
 import { envPublico } from '@/lib/naranja/env'
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#conteudo" className="nw-pular">
           Pular para o conteúdo
         </a>
+        <Header />
         <div id="conteudo">{children}</div>
         <HashRedirect mapa={hashes} />
         <Tracking plano={plano} textos={site.consentimento} />
